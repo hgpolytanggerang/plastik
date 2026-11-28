@@ -19,6 +19,34 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { fetchCatalogPdf, triggerPdfBlobDownload } from '../utils/catalogPdf';
 import { buildWhatsAppOrderUrl } from '../utils/inquiryLogic';
 
+// Ensure pdfjs-dist works on browsers without ES2024/ES2026 helper methods
+if (typeof Promise !== 'undefined' && typeof (Promise as unknown as Record<string, unknown>).withResolvers !== 'function') {
+  (Promise as unknown as Record<string, unknown>).withResolvers = function <T>() {
+    let resolve!: (value: T | PromiseLike<T>) => void;
+    let reject!: (reason?: unknown) => void;
+    const promise = new Promise<T>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { promise, resolve, reject };
+  };
+}
+
+if (typeof Map !== 'undefined' && typeof (Map.prototype as unknown as Record<string, unknown>).getOrInsertComputed !== 'function') {
+  (Map.prototype as unknown as Record<string, unknown>).getOrInsertComputed = function <K, V>(
+    this: Map<K, V>,
+    key: K,
+    callback: (k: K) => V
+  ): V {
+    if (this.has(key)) {
+      return this.get(key) as V;
+    }
+    const value = callback(key);
+    this.set(key, value);
+    return value;
+  };
+}
+
 GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 interface CatalogPdfModalProps {

@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { AboutFacilitySection } from './components/AboutFacilitySection';
-import { CatalogPdfModal } from './components/CatalogPdfModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -16,6 +15,12 @@ import { type ProductCategoryId, type ProductItem } from './data/catalog';
 import { useLanguage } from './i18n/LanguageContext';
 import { getLocalizedProducts } from './i18n/translations';
 import { buildQuotePrefillNote, getProductById } from './utils/inquiryLogic';
+
+const LazyCatalogPdfModal = lazy(() =>
+  import('./components/CatalogPdfModal').then((module) => ({
+    default: module.CatalogPdfModal,
+  }))
+);
 
 const SECTION_IDS: NavSectionId[] = [
   'home',
@@ -187,10 +192,14 @@ export default function App() {
       />
       <ThemeSwitcher />
       <FloatingWhatsApp />
-      <CatalogPdfModal
-        product={activeCatalogProduct}
-        onClose={() => setActiveCatalogProductId(null)}
-      />
+      {activeCatalogProduct && (
+        <Suspense fallback={null}>
+          <LazyCatalogPdfModal
+            product={activeCatalogProduct}
+            onClose={() => setActiveCatalogProductId(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

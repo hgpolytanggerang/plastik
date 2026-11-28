@@ -1,0 +1,8 @@
+{
+  "name": "HG POLY — Direct Factory Packaging Supplier",
+  "description": "Company profile dan katalog produk grosir supplier packaging langsung dari pabrik: Polymailer, Bubble Mailer, dan Zipper Bag untuk e-commerce, distributor, dan bisnis skala besar di Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

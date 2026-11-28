@@ -14,6 +14,7 @@ import {
 } from '../data/orderProofs';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedOrderProofs } from '../i18n/translations';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { Reveal } from './Reveal';
 import { SafeImage } from './SafeImage';
 
@@ -278,7 +279,7 @@ export function OrderProofSection() {
             {/* Full Uncropped Image Stage */}
             <div className="relative flex-1 bg-slate-950 flex items-center justify-center p-3 sm:p-5 overflow-auto">
               <img
-                src={activeLightboxItem.image}
+                src={resolveAssetUrl(activeLightboxItem.image)}
                 alt={activeLightboxItem.imageAlt}
                 referrerPolicy="no-referrer"
                 className="max-h-[68vh] w-auto max-w-full object-contain rounded-lg"

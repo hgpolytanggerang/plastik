@@ -21,6 +21,10 @@ test('resolveCatalogAssetUrl normalizes root-relative paths with default and cus
     './assets/aistudio/katalog.pdf'
   );
   assert.equal(
+    resolveCatalogAssetUrl('/assets/aistudio/katalog.pdf', './'),
+    './assets/aistudio/katalog.pdf'
+  );
+  assert.equal(
     resolveCatalogAssetUrl('https://example.com/file.pdf', '/sub/'),
     'https://example.com/file.pdf'
   );
